@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./css/bootstrap.css" />
+  <title>Buy - Omkar Book Store</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 0; 
+      padding: 0; 
+      background-color: #002147; /* Dark blue background */
+    }
+    .container { 
+      max-width: 600px; 
+      margin: 40px auto; 
+      background: #ffffff; /* White form container */
+      padding: 30px; 
+      border-radius: 10px; 
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+    h2 { text-align: center; margin-bottom: 20px; color: #002147; }
+    .payment-option { 
+      cursor: pointer; 
+      padding: 15px; 
+      border: 1px solid #002147; 
+      border-radius: 5px; 
+      text-align: center; 
+      margin-bottom: 15px; 
+      transition: 0.3s; 
+      background: #e6f0ff; 
+      font-weight: bold;
+      color: #002147;
+    }
+    .payment-option:hover { background: #cce0ff; }
+    .payment-form { display: none; margin-top: 20px; }
+    label { font-weight: bold; }
+    .btn-submit { 
+      background: #002147; 
+      color: #fff; 
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Choose Payment Method</h2>
+
+  <!-- Payment Options -->
+  <div class="payment-option" id="codOption">Cash on Delivery (COD)</div>
+  <div class="payment-option" id="upiOption">UPI Payment</div>
+  <div class="payment-option" id="cardOption">Credit/Debit Card</div>
+
+  <!-- COD Form -->
+  <div class="payment-form" id="codForm">
+    <h4>Enter Delivery Address</h4>
+    <form>
+      <div class="mb-3">
+        <label for="nameCod" class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="nameCod" required>
+      </div>
+      <div class="mb-3">
+        <label for="addressCod" class="form-label">Address</label>
+        <textarea class="form-control" id="addressCod" rows="3" required></textarea>
+      </div>
+      <div class="mb-3">
+        <label for="phoneCod" class="form-label">Phone Number</label>
+        <input type="tel" class="form-control" id="phoneCod" required>
+      </div>
+      <button type="submit" class="btn btn-submit">Place Order</button>
+    </form>
+  </div>
+
+  <!-- UPI Form -->
+  <div class="payment-form" id="upiForm">
+    <h4>Pay via UPI</h4>
+    <form>
+      <div class="mb-3">
+        <label for="upiId" class="form-label">UPI ID</label>
+        <input type="text" class="form-control" id="upiId" placeholder="example@upi" required>
+      </div>
+      <button type="submit" class="btn btn-submit">Pay Now</button>
+    </form>
+  </div>
+
+  <!-- Card Form -->
+  <div class="payment-form" id="cardForm">
+    <h4>Card Payment</h4>
+    <form>
+      <div class="mb-3">
+        <label for="cardName" class="form-label">Cardholder Name</label>
+        <input type="text" class="form-control" id="cardName" required>
+      </div>
+      <div class="mb-3">
+        <label for="cardNumber" class="form-label">Card Number</label>
+        <input type="text" class="form-control" id="cardNumber" placeholder="XXXX-XXXX-XXXX-XXXX" required>
+      </div>
+      <div class="row">
+        <div class="col">
+          <label for="expiry" class="form-label">Expiry Date</label>
+          <input type="month" class="form-control" id="expiry" required>
+        </div>
+        <div class="col">
+          <label for="cvv" class="form-label">CVV</label>
+          <input type="password" class="form-control" id="cvv" maxlength="3" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-submit mt-3">Pay Now</button>
+    </form>
+  </div>
+
+</div>
+
+<script>
+  const codOption = document.getElementById('codOption');
+  const upiOption = document.getElementById('upiOption');
+  const cardOption = document.getElementById('cardOption');
+
+  const codForm = document.getElementById('codForm');
+  const upiForm = document.getElementById('upiForm');
+  const cardForm = document.getElementById('cardForm');
+
+  function hideForms() {
+    codForm.style.display = 'none';
+    upiForm.style.display = 'none';
+    cardForm.style.display = 'none';
+  }
+
+  codOption.addEventListener('click', () => {
+    hideForms();
+    codForm.style.display = 'block';
+  });
+  upiOption.addEventListener('click', () => {
+    hideForms();
+    upiForm.style.display = 'block';
+  });
+  cardOption.addEventListener('click', () => {
+    hideForms();
+    cardForm.style.display = 'block';
+  });
+
+  // ====== Show popup on form submit ======
+  function showPopup(message) {
+    alert(message); // simple popup
+  }
+
+  // COD Submit
+  codForm.querySelector('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    showPopup("✅ Your COD order has been placed successfully!");
+  });
+
+  // UPI Submit
+  upiForm.querySelector('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    showPopup("✅ Your UPI payment was successful!");
+  });
+
+  // Card Submit
+  cardForm.querySelector('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    showPopup("✅ Your card payment was successful!");
+  });
+</script>
+
+<script src="./js/bootstrap.bundle.js"></script>
+</body>
+</html>
